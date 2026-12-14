@@ -89,7 +89,7 @@ jobs:
         # registry.yaml). The next step turns a missing body into a clean no-op; the
         # always-uploading producers (audit / mcp-scanner) still always have one.
         continue-on-error: true
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c  # v8.0.1
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
         with:
           name: ${{ steps.producer.outputs.artifact }}
           run-id: ${{ github.event.workflow_run.id }}
@@ -177,7 +177,7 @@ jobs:
         # SHA-pinned per supply-chain hardening. Verify against tag with:
         #   gh api repos/marocchino/sticky-pull-request-comment/git/refs/tags/v2.9.2 --jq .object.sha
         # Update via Dependabot (.github/dependabot.yml).
-        uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88  # v2.9.2
+        uses: marocchino/sticky-pull-request-comment@ce9fea08e4be7d9049893dc16adce10d344b6b2c  # v2.9.2
         with:
           header: ${{ steps.producer.outputs.header }}
           path: ${{ steps.producer.outputs.body_file }}
